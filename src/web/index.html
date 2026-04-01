@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Bank | 4-Tier Infrastructure</title>
+    <style>
+        :root {
+            --bg-color: #0a192f;
+            --card-bg: #112240;
+            --text-main: #ccd6f6;
+            --accent: #64ffda;
+            --error: #ff4d4d;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            text-align: center;
+            width: 400px;
+            border: 1px solid #233554;
+        }
+        h1 { color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 2px; }
+        p { color: #8892b0; font-size: 0.9rem; margin-bottom: 2rem; }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--accent);
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border: 1px solid #233554;
+            background: #0a192f;
+            color: white;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-2px);
+        }
+        #api-response {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            background: #020c1b;
+            display: none;
+            text-align: left;
+            border-left: 3px solid var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="status-badge">TIER 1: WEB SERVER ONLINE</div>
+        <h1>SKY BANK</h1>
+        <p>Advanced 4-Tier Distributed System</p>
+        
+        <input type="text" placeholder="Global Account ID">
+        <input type="password" placeholder="Secure Pin">
+        
+        <button onclick="testAppServer()">SECURE LOGIN</button>
+        <button onclick="checkDb()" style="font-size: 0.7rem; color: #8892b0; border-color: #233554;">DIAGNOSE DATABASE</button>
+
+        <div id="api-response"></div>
+    </div>
+
+    <script>
+        // Change this to your App Server IP if different
+        const APP_SERVER = "http://192.168.56.20:5000";
+
+        async function testAppServer() {
+            const display = document.getElementById('api-response');
+            display.style.display = 'block';
+            display.innerHTML = "Connecting to App Tier...";
+            
+            try {
+                const response = await fetch(APP_SERVER + '/');
+                const data = await response.json();
+                display.innerHTML = "<b>Success:</b> " + data.message;
+            } catch (err) {
+                display.innerHTML = "<b style='color:red'>Error:</b> App Server (192.168.56.20) unreachable.";
+            }
+        }
+
+        async function checkDb() {
+            const display = document.getElementById('api-response');
+            display.style.display = 'block';
+            display.innerHTML = "Checking Data Tier (PostgreSQL)...";
+            
+            try {
+                const response = await fetch(APP_SERVER + '/db-test');
+                const data = await response.json();
+                display.innerHTML = "<b>DB Status:</b> " + data.database_status;
+            } catch (err) {
+                display.innerHTML = "<b style='color:red'>Error:</b> Could not reach App logic.";
+            }
+        }
+    </script>
+</body>
+</html>
